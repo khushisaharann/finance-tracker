@@ -1,7 +1,10 @@
 const { Pool } = require('pg');
 const cache = require('./cache');
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false,
+});
 
 const schemaSql = `
 CREATE TABLE IF NOT EXISTS users (
